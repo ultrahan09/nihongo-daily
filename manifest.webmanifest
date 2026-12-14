@@ -1,0 +1,15 @@
+{
+  "name": "매일 일본어 한 문장",
+  "short_name": "일본어 한 문장",
+  "description": "하루 한 문장씩 자주 쓰는 일본어 회화 표현을 공부합니다.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#c8452c",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

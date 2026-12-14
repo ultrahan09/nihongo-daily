@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8452c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="일본어 한 문장">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>매일 일본어 한 문장</title>
+<meta name="claude:search" content="하루에 하나씩 자주 쓰는 일본어 회화 문장을 후리가나와 한국어 뜻으로 보여 주는 학습 페이지. 지난 날의 문장을 다시 보고, 공부한 문장을 체크하면 누적 학습 수와 연속 학습일, 학습 달력으로 보여 준다. 일본어 오늘의 한 문장, 단어장, 데일리 회화 표현."><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>毎日ひとこと <span>매일 일본어 한 문장</span></h1>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="day" aria-selected="true">오늘의 문장</button>
+    <button role="tab" data-tab="history" aria-selected="false">지난 표현</button>
+    <button role="tab" data-tab="stats" aria-selected="false">학습 기록</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-day">
+    <div class="daynav">
+      <button id="prev" aria-label="이전 날">‹</button>
+      <div class="daylabel">
+        <div id="dayno"></div>
+        <div id="daydate"></div>
+      </div>
+      <button id="next" aria-label="다음 날">›</button>
+    </div>
+
+    <article class="card">
+      <p id="ja" class="ja" lang="ja"></p>
+      <p id="ko" class="ko"></p>
+      <div class="tools">
+        <button id="speak">🔊 듣기</button>
+        <button id="toggle-furi" aria-pressed="true">후리가나</button>
+        <button id="toggle-ko" aria-pressed="true">뜻</button>
+      </div>
+      <button id="check" class="check"></button>
+    </article>
+
+    <p class="swipehint">카드를 좌우로 밀면 다른 날 문장으로 넘어갑니다</p>
+    <button id="gotoday" class="link" hidden>오늘의 문장으로 돌아가기</button>
+  </section>
+
+  <section id="tab-history" hidden>
+    <div class="filters">
+      <button data-filter="all" aria-pressed="true">전체</button>
+      <button data-filter="done" aria-pressed="false">공부함</button>
+      <button data-filter="todo" aria-pressed="false">아직 안 함</button>
+    </div>
+    <ul id="hist-list" class="history"></ul>
+  </section>
+
+  <section id="tab-stats" hidden>
+    <div class="tiles">
+      <div class="tile"><b id="st-total">0</b><span>누적 학습 문장</span></div>
+      <div class="tile"><b id="st-streak">0</b><span>연속 학습일</span></div>
+      <div class="tile"><b id="st-rate">0%</b><span>지금까지 달성률</span></div>
+    </div>
+    <div class="progress"><div id="st-bar"></div></div>
+    <p id="st-desc" class="muted"></p>
+    <h2>학습 달력</h2>
+    <div id="calendar" class="calendar"></div>
+    <p class="muted">색칠된 칸은 그날의 문장을 공부한 날입니다. 칸을 누르면 그날 문장으로 이동합니다.</p>
+  </section>
+</main>
+
+<footer>
+  문장 출처: <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a> (CC BY 2.0 FR)<br>
+  <span id="savenote">학습 기록은 이 브라우저에 저장됩니다.</span>
+</footer>
+
+<script src="data/sentences.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
