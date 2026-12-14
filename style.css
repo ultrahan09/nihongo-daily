@@ -31,6 +31,9 @@ body { -webkit-tap-highlight-color: transparent; }
 footer { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)) !important; }
 .tabs button { min-height: 44px; flex: 1; }
 .card { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.browserhelp { margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent); text-align: center; }
+.browserhelp p { margin: 0 0 10px; font-size: .95rem; }
+.browserhelp button { min-height: 44px; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 .swipehint { display: none; color: var(--muted); font-size: .8rem; text-align: center; margin-top: 10px; }
 @media (max-width: 600px) {
   .top { padding-top: max(16px, calc(env(safe-area-inset-top) + 8px)); }

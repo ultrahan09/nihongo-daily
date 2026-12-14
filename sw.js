@@ -1,5 +1,5 @@
 // 오프라인 캐시. 파일을 바꾸면 VERSION 을 올린다.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const FILES = ['./', './index.html', './style.css', './app.js', './data/sentences.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', (e) => {

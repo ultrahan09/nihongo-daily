@@ -135,12 +135,55 @@
     setStudied(id, !state.studied[id]);
     renderDay();
   };
+  // ---------- 음성 ----------
+  // 카카오톡·네이버·인스타그램 등 앱 안 브라우저에는 음성 읽기 기능이 없어서
+  // Chrome / Safari 로 다시 연다.
+  const UA = navigator.userAgent;
+  const isAndroid = /Android/i.test(UA);
+  const isIOS = /iPhone|iPad|iPod/i.test(UA);
+  const inApp = /KAKAOTALK|NAVER\(|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytimeApp|BAND\/|SamsungBrowser\/.*CrossApp|; wv\)/i.test(UA);
+  function openExternal() {
+    const url = location.href;
+    if (/KAKAOTALK/i.test(UA)) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url); return true; }
+    if (/Line\//i.test(UA)) { location.href = url + (url.includes('?') ? '&' : '?') + 'openExternalBrowser=1'; return true; }
+    if (isAndroid) { location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end'; return true; }
+    return false;
+  }
+  function showBrowserHelp() {
+    $('browserhelp').hidden = false;
+    $('browserhelp-text').textContent = isIOS
+      ? '이 앱 안의 브라우저는 음성을 지원하지 않습니다. 오른쪽 아래(또는 위) 메뉴에서 "Safari로 열기"를 눌러 주세요.'
+      : '이 브라우저는 음성을 지원하지 않습니다. Chrome으로 열면 소리를 들을 수 있습니다.';
+    $('open-external').hidden = isIOS && !/KAKAOTALK|Line\//i.test(UA);
+  }
+  $('open-external').onclick = () => { if (!openExternal()) showBrowserHelp(); };
+  // 앱 안 브라우저로 들어오면 자동으로 바깥 브라우저로 연다 (한 번만 시도)
+  if (inApp) {
+    let tried = false;
+    try { tried = sessionStorage.getItem('nd-ext') === '1'; sessionStorage.setItem('nd-ext', '1'); } catch { /* 무시 */ }
+    if (!tried) openExternal();
+  }
+
+  let jaVoice = null;
+  function pickVoice() {
+    const vs = speechSynthesis.getVoices();
+    jaVoice = vs.find((v) => /^ja[-_]JP$/i.test(v.lang) && /Google|Kyoko|O-Ren|Haruka|Nanami/i.test(v.name))
+      || vs.find((v) => /^ja/i.test(v.lang)) || null;
+  }
+  if ('speechSynthesis' in window) {
+    pickVoice();
+    speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
+  }
   $('speak').onclick = () => {
-    if (!('speechSynthesis' in window)) { $('speak').textContent = '음성 미지원'; $('speak').disabled = true; return; }
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { showBrowserHelp(); return; }
+    if (!jaVoice) pickVoice();
     const u = new SpeechSynthesisUtterance(sentenceOf(current).ja);
     u.lang = 'ja-JP';
+    if (jaVoice) u.voice = jaVoice;
     u.rate = 0.9;
+    u.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') showBrowserHelp(); };
     speechSynthesis.cancel();
+    speechSynthesis.resume();
     speechSynthesis.speak(u);
   };
   // 휴대폰: 카드를 오른쪽으로 밀면 이전 날, 왼쪽으로 밀면 다음 날
